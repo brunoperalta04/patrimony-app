@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1a18"  media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1a1a18" media="(prefers-color-scheme: dark)">
 <title>Patrimony</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -14,121 +14,59 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{-webkit-text-size-adjust:100%;touch-action:pan-y;}
-
 :root{
-  --sat:env(safe-area-inset-top,0px);
-  --sab:env(safe-area-inset-bottom,0px);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --bg0:#f0efed;--bg1:#ffffff;--bg2:#f5f4f2;--bg3:#ebebea;
   --tx1:#1a1a18;--tx2:#6b6b67;--tx3:#9b9b96;
   --bd:rgba(0,0,0,0.09);--bd2:rgba(0,0,0,0.17);
-  --ok:#0f6e56;--err:#b03030;--blue:#378ADD;
-  --nav-h:56px;
+  --ok:#0f6e56;--err:#b03030;--blue:#378ADD;--nav-h:56px;
 }
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg0:#111110;--bg1:#1d1d1b;--bg2:#272725;--bg3:#2e2e2b;
-    --tx1:#f0eeea;--tx2:#9a9a96;--tx3:#666662;
-    --bd:rgba(255,255,255,0.08);--bd2:rgba(255,255,255,0.16);
-    --ok:#5dcaa5;--err:#f09090;
-  }
-}
-
-body{background:var(--bg0);color:var(--tx1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.45;overflow:hidden;}
-
-/* ── APP SHELL ── */
+@media(prefers-color-scheme:dark){:root{
+  --bg0:#111110;--bg1:#1d1d1b;--bg2:#272725;--bg3:#2e2e2b;
+  --tx1:#f0eeea;--tx2:#9a9a96;--tx3:#666662;
+  --bd:rgba(255,255,255,0.08);--bd2:rgba(255,255,255,0.16);
+  --ok:#5dcaa5;--err:#f09090;
+}}
+body{background:var(--bg0);color:var(--tx1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.45;overflow:hidden;}
 #app{display:flex;flex-direction:column;height:100dvh;height:100vh;overflow:hidden;}
-
-/* ── HEADER ── */
-#hdr{
-  flex-shrink:0;
-  background:var(--bg1);
-  border-bottom:0.5px solid var(--bd);
-  padding-top:var(--sat);
-  display:flex;align-items:center;
-  padding-left:16px;padding-right:16px;
-  height:calc(52px + var(--sat));
-  z-index:50;
-}
-#hdr-title{font-size:17px;font-weight:600;letter-spacing:-.01em;flex:1;}
+#hdr{flex-shrink:0;background:var(--bg1);border-bottom:0.5px solid var(--bd);padding-top:var(--sat);display:flex;align-items:center;padding-left:16px;padding-right:16px;height:calc(52px + var(--sat));z-index:50;}
+#hdr-title{font-size:17px;font-weight:600;flex:1;}
 #hdr-sync{font-size:22px;background:none;border:none;cursor:pointer;color:var(--tx2);padding:4px;-webkit-tap-highlight-color:transparent;}
 #hdr-sync.syncing{animation:spin 1s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.sync-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px;vertical-align:middle;}
-.sync-ok{background:var(--ok);}
-.sync-err{background:var(--err);}
-.sync-off{background:var(--tx3);}
-
-/* ── SCROLL AREA ── */
+.sdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px;vertical-align:middle;}
+.sok{background:var(--ok);}.serr{background:var(--err);}.soff{background:var(--tx3);}
 #scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 .view{display:none;padding:16px 16px calc(16px + var(--sab)) 16px;}
 .view.active{display:block;}
-
-/* ── BOTTOM NAV ── */
-#nav{
-  flex-shrink:0;
-  background:var(--bg1);
-  border-top:0.5px solid var(--bd);
-  display:flex;
-  padding-bottom:var(--sab);
-  z-index:50;
-}
-.ntab{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:8px 4px 6px;border:none;background:none;cursor:pointer;
-  color:var(--tx3);font-family:inherit;font-size:10px;
-  -webkit-tap-highlight-color:transparent;transition:color .12s;
-  min-height:var(--nav-h);gap:2px;
-}
+#nav{flex-shrink:0;background:var(--bg1);border-top:0.5px solid var(--bd);display:flex;padding-bottom:var(--sab);z-index:50;}
+.ntab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 2px 5px;border:none;background:none;cursor:pointer;color:var(--tx3);font-family:inherit;font-size:9px;-webkit-tap-highlight-color:transparent;transition:color .12s;min-height:var(--nav-h);gap:2px;}
 .ntab.active{color:var(--blue);}
-.ntab .ni{font-size:22px;line-height:1;}
-.ntab .nl{font-size:10px;font-weight:500;}
-
-/* ── METRICS ── */
+.ntab .ni{font-size:20px;line-height:1;}.ntab .nl{font-size:9px;font-weight:500;}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
-.mg.mg3{grid-template-columns:1fr 1fr 1fr;}
 .met{background:var(--bg1);border:0.5px solid var(--bd);border-radius:14px;padding:14px 12px;}
 .met.full{grid-column:1/-1;}
 .ml{font-size:11px;color:var(--tx2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em;}
-.mv{font-size:19px;font-weight:600;}
-.ms{font-size:12px;margin-top:2px;}
-.pos{color:var(--ok);}
-.neg{color:var(--err);}
-
-/* ── CARDS ── */
+.mv{font-size:19px;font-weight:600;}.ms{font-size:12px;margin-top:2px;}
+.pos{color:var(--ok);}.neg{color:var(--err);}
 .card{background:var(--bg1);border:0.5px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;}
 .stitle{font-size:12px;font-weight:500;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
 .shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
-
-/* ── TOGGLE GROUP ── */
 .tg{display:flex;background:var(--bg2);border-radius:10px;padding:2px;gap:2px;flex-shrink:0;}
-.tgb{padding:5px 11px;font-size:12px;border:none;background:none;border-radius:8px;cursor:pointer;color:var(--tx2);font-family:inherit;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:all .12s;}
+.tgb{padding:5px 10px;font-size:12px;border:none;background:none;border-radius:8px;cursor:pointer;color:var(--tx2);font-family:inherit;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:all .12s;}
 .tgb.active{background:var(--bg1);color:var(--tx1);font-weight:500;box-shadow:0 1px 3px var(--bd2);}
-
-/* ── PERIOD PILLS ── */
 .pbar{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:16px;}
 .pbar::-webkit-scrollbar{display:none;}
-.pp{padding:6px 13px;font-size:13px;border:0.5px solid var(--bd2);border-radius:20px;background:none;color:var(--tx2);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all .12s;}
+.pp{padding:6px 13px;font-size:13px;border:0.5px solid var(--bd2);border-radius:20px;background:none;color:var(--tx2);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
 .pp.active{background:var(--tx1);color:var(--bg1);border-color:transparent;}
-
-/* ── ALLOCATION ── */
 .alr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
 .all{min-width:64px;font-size:12px;color:var(--tx2);}
 .alb{flex:1;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;}
 .alf{height:100%;border-radius:3px;}
 .alp{min-width:28px;text-align:right;font-size:12px;font-weight:500;}
-
-/* ── BADGES ── */
 .badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;}
-.bi{background:#ddeeff;color:#0C447C;}
-.bb{background:#d4f5e7;color:#0d6350;}
-.bc{background:#faeeda;color:#854F0B;}
-@media(prefers-color-scheme:dark){
-  .bi{background:#1a3a5c;color:#7ab8f5;}
-  .bb{background:#0f3326;color:#5dcaa5;}
-  .bc{background:#3d2a00;color:#d4a04a;}
-}
-
-/* ── ASSET CARDS ── */
+.bi{background:#ddeeff;color:#0C447C;}.bb{background:#d4f5e7;color:#0d6350;}.bc{background:#faeeda;color:#854F0B;}
+@media(prefers-color-scheme:dark){.bi{background:#1a3a5c;color:#7ab8f5;}.bb{background:#0f3326;color:#5dcaa5;}.bc{background:#3d2a00;color:#d4a04a;}}
 .ac{background:var(--bg1);border:0.5px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;}
 .arow{display:flex;align-items:center;gap:10px;}
 .aico{width:40px;height:40px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
@@ -136,84 +74,66 @@ body{background:var(--bg0);color:var(--tx1);font-family:-apple-system,BlinkMacSy
 .anm{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .amet{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap;}
 .argt{text-align:right;flex-shrink:0;}
-.aval{font-size:15px;font-weight:600;}
-.ausd{font-size:11px;color:var(--tx2);}
+.aval{font-size:15px;font-weight:600;}.ausd{font-size:11px;color:var(--tx2);}
 .abtn{display:flex;gap:0;margin-left:4px;}
-
-/* ── ICON BUTTONS ── */
 .ibtn{background:none;border:none;cursor:pointer;padding:8px;border-radius:10px;font-size:16px;color:var(--tx3);line-height:1;-webkit-tap-highlight-color:transparent;}
 .ibtn:active{background:var(--bg2);}
 .idel:active{color:var(--err);}
-
-/* ── EDIT PANEL ── */
 .ep{border-top:0.5px solid var(--bd);margin-top:12px;padding-top:12px;display:none;}
-.ep-row{display:flex;align-items:center;gap:8px;}
-.ep-lbl{font-size:12px;color:var(--tx2);white-space:nowrap;}
-.ep-row input{flex:1;min-width:80px;}
-.hw{margin-top:10px;}
-.hd{font-size:11px;color:var(--tx3);margin-bottom:5px;}
+.ep-row{display:flex;flex-direction:column;gap:8px;}
+.ep-lbl{font-size:12px;color:var(--tx2);}
+.hw{margin-top:10px;}.hd{font-size:11px;color:var(--tx3);margin-bottom:5px;}
 .he{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--tx2);padding:4px 0;border-bottom:0.5px solid var(--bd);}
 .he:last-child{border-bottom:none;}
-
-/* ── COMPARE ── */
 .cadd{display:flex;gap:8px;margin-bottom:10px;align-items:center;}
 .cadd select{flex:1;}
 .cpills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;min-height:24px;}
 .cpill{display:flex;align-items:center;gap:3px;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:500;border:0.5px solid;}
 .cpill button{background:none;border:none;cursor:pointer;font-size:16px;line-height:1;padding:0 0 0 2px;opacity:.55;}
-
-/* ── FORMS ── */
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
-.fg{display:flex;flex-direction:column;gap:5px;}
-.fg label{font-size:12px;color:var(--tx2);}
-input,select{padding:11px 12px;font-size:15px;border:0.5px solid var(--bd2);border-radius:10px;background:var(--bg1);color:var(--tx1);font-family:inherit;outline:none;width:100%;-webkit-appearance:none;appearance:none;}
+.fg{display:flex;flex-direction:column;gap:5px;}.fg label{font-size:12px;color:var(--tx2);}
+input,select{padding:11px 12px;font-size:15px;border:0.5px solid var(--bd2);border-radius:10px;background:var(--bg1);color:var(--tx1);font-family:inherit;outline:none;width:100%;-webkit-appearance:none;}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239b9b96' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
 input:focus,select:focus{border-color:var(--blue);}
-
-/* ── BUTTONS ── */
-.btn{padding:11px 18px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;border:0.5px solid var(--bd2);background:var(--bg1);color:var(--tx1);font-family:inherit;line-height:1;-webkit-tap-highlight-color:transparent;transition:opacity .1s;}
+.btn{padding:11px 18px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;border:0.5px solid var(--bd2);background:var(--bg1);color:var(--tx1);font-family:inherit;line-height:1;-webkit-tap-highlight-color:transparent;}
 .btn:active{opacity:.75;}
 .bsm{padding:7px 12px;font-size:13px;}
 .bpri{background:var(--tx1);color:var(--bg1);border-color:transparent;}
 .brow{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
-.bfull{width:100%;justify-content:center;display:flex;align-items:center;gap:6px;}
-
-/* ── SYNC UI ── */
-.sync-sec{background:var(--bg2);border-radius:14px;padding:14px;margin-bottom:10px;}
-.sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
-.sync-lbl{font-size:13px;font-weight:500;}
-.sync-sub{font-size:12px;color:var(--tx2);margin-top:1px;}
-#sync-msg{font-size:13px;margin-top:8px;min-height:18px;}
-
-/* ── CHARTS ── */
-.cw{position:relative;width:100%;}
-.ch260{height:260px;}
-.ch220{height:220px;}
-.ch180{height:180px;}
-
-/* ── MISC ── */
+.bfull{width:100%;text-align:center;}
+.cw{position:relative;width:100%;}.ch260{height:260px;}.ch220{height:220px;}
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--tx2);font-size:14px;line-height:1.7;}
 .errmsg{color:var(--err);font-size:13px;margin-top:6px;display:none;}
-.divider{height:0.5px;background:var(--bd);margin:14px 0;}
 .row-card{display:flex;justify-content:space-between;align-items:center;gap:12px;}
 .fxnote{font-size:11px;color:var(--tx3);margin-top:8px;}
+/* REPORT */
+.rpt-asset-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--bd);}
+.rpt-asset-item:last-child{border-bottom:none;}
+.rpt-asset-name{flex:1;min-width:0;}
+.rpt-asset-name .n{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rpt-asset-name .s{font-size:11px;color:var(--tx3);margin-top:1px;}
+.rpt-val-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.rpt-val-wrap input{width:110px;padding:7px 10px;font-size:14px;border:0.5px solid var(--bd2);border-radius:8px;text-align:right;}
+.rpt-cur{font-size:11px;color:var(--tx3);}
+.rpt-broker-hd{font-size:12px;font-weight:600;color:var(--tx2);padding:12px 0 6px;border-bottom:0.5px solid var(--bd);margin-bottom:2px;}
+.rpt-out{font-family:'Courier New',monospace;font-size:12px;line-height:1.8;white-space:pre;background:var(--bg2);border-radius:10px;padding:14px;overflow-x:auto;color:var(--tx1);}
+.snap-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--bd);font-size:13px;}
+.snap-item:last-child{border-bottom:none;}
+/* SYNC */
+.sync-sec{background:var(--bg2);border-radius:14px;padding:14px;margin-bottom:10px;}
+.sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
 </style>
 </head>
 <body>
-
 <div id="app">
-
-  <!-- HEADER -->
   <div id="hdr">
     <div id="hdr-title">Overview</div>
-    <span id="sync-indicator" class="sync-dot sync-off" title="Sync status"></span>
-    <button id="hdr-sync" onclick="syncNow()" title="Sync now">⇄</button>
+    <span id="sync-dot" class="sdot soff"></span>
+    <button id="hdr-sync" onclick="syncNow()">⇄</button>
   </div>
-
-  <!-- SCROLL CONTENT -->
   <div id="scroll">
 
-    <!-- ══ OVERVIEW ══ -->
+    <!-- OVERVIEW -->
     <div class="view active" id="view-overview">
       <div class="mg" id="ov-metrics"></div>
       <div class="stitle">Allocation</div>
@@ -222,35 +142,33 @@ input:focus,select:focus{border-color:var(--blue);}
       <div class="card"><div class="cw ch220"><canvas id="ov-donut"></canvas></div></div>
     </div>
 
-    <!-- ══ PERFORMANCE ══ -->
+    <!-- PERFORMANCE -->
     <div class="view" id="view-performance">
       <div class="pbar" id="period-bar"></div>
-
       <div class="shd">
         <div class="stitle" style="margin-bottom:0;">Gain / Loss (USD)</div>
         <div class="tg" id="line-tg">
           <button class="tgb active" onclick="setLineMode('portfolio')">Total</button>
-          <button class="tgb"        onclick="setLineMode('categories')">Category</button>
-          <button class="tgb"        onclick="setLineMode('assets')">Asset</button>
+          <button class="tgb" onclick="setLineMode('categories')">Category</button>
+          <button class="tgb" onclick="setLineMode('assets')">Asset</button>
         </div>
       </div>
       <div class="card" style="margin-top:10px;">
         <div class="cw ch260"><canvas id="perf-line"></canvas></div>
         <div id="line-empty" class="empty" style="display:none;padding:1.5rem 0 0.5rem;">No data yet — update an asset value to start tracking.</div>
       </div>
-
       <div class="shd" style="margin-top:18px;">
         <div class="stitle" style="margin-bottom:0;">Compare (%)</div>
         <div class="tg" id="cmp-tg">
           <button class="tgb active" onclick="setCmpType('assets')">Assets</button>
-          <button class="tgb"        onclick="setCmpType('categories')">Categories</button>
+          <button class="tgb" onclick="setCmpType('categories')">Categories</button>
         </div>
       </div>
       <div class="card" style="margin-top:10px;">
         <div class="cadd">
           <select id="cmp-sel"><option value="">Select…</option></select>
           <button class="btn bsm bpri" onclick="addCmpItem()">Add</button>
-          <button class="btn bsm"      onclick="clearCmp()">✕</button>
+          <button class="btn bsm" onclick="clearCmp()">✕</button>
         </div>
         <div class="cpills" id="cmp-pills"></div>
         <div class="cw ch260"><canvas id="perf-bar"></canvas></div>
@@ -258,26 +176,54 @@ input:focus,select:focus{border-color:var(--blue);}
       </div>
     </div>
 
-    <!-- ══ ASSETS ══ -->
-    <div class="view" id="view-assets">
-      <div id="asset-list"></div>
+    <!-- MONTHLY REPORT -->
+    <div class="view" id="view-report">
+      <div class="stitle">Step 1 — Update Values</div>
+      <div class="card" style="padding:10px 14px;" id="r-asset-groups"></div>
+
+      <div class="stitle" style="margin-top:18px;">Step 2 — Settings</div>
+      <div class="card">
+        <div class="fg" style="margin-bottom:10px;"><label>1 USD = ? ARS</label><input id="r-rate" type="number" placeholder="1430" inputmode="decimal"></div>
+        <div class="frow">
+          <div class="fg"><label>Ahorro del mes (USD)</label><input id="r-savings" type="number" placeholder="0.00" inputmode="decimal"></div>
+          <div class="fg"><label id="r-lastlbl">Mes anterior (USD)</label><input id="r-last" type="number" placeholder="0.00" inputmode="decimal"></div>
+        </div>
+        <button class="btn bpri bfull" style="margin-top:4px;font-size:16px;padding:13px;" onclick="generateReport()">🗒 Generate Report</button>
+      </div>
+
+      <div id="r-output-section" style="display:none;">
+        <div class="stitle" style="margin-top:18px;">Step 3 — Your Report</div>
+        <div class="card">
+          <div class="rpt-out" id="r-text"></div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <button class="btn bsm" onclick="copyReport()" style="flex:1;">📋 Copy</button>
+            <button class="btn bsm bpri" onclick="saveBaseline()" style="flex:2;">💾 Save as baseline</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stitle" style="margin-top:18px;">Saved Baselines</div>
+      <div class="card" id="r-snapshots"></div>
     </div>
 
-    <!-- ══ ADD ══ -->
+    <!-- ASSETS -->
+    <div class="view" id="view-assets"><div id="asset-list"></div></div>
+
+    <!-- ADD -->
     <div class="view" id="view-add">
       <div class="card">
-        <div class="frow">
-          <div class="fg" style="grid-column:1/-1;"><label>Asset name</label><input id="f-name" type="text" placeholder="e.g. Apple, BTC, Savings"></div>
-        </div>
+        <div class="fg" style="margin-bottom:10px;"><label>Asset name</label><input id="f-name" type="text" placeholder="e.g. Apple, BTC, Savings"></div>
+        <div class="fg" style="margin-bottom:10px;"><label>Broker / Institution</label><input id="f-broker" type="text" placeholder="e.g. Brubank, Balanz, Airtm"></div>
         <div class="frow">
           <div class="fg"><label>Category</label>
             <select id="f-cat">
-              <option value="stock">Stock</option>
-              <option value="bond">Bond</option>
+              <option value="cedear">Cedear</option>
+              <option value="stock">Stock / Acción</option>
+              <option value="fund">Fund / Fondo</option>
+              <option value="bond">Bond / Bono</option>
               <option value="crypto">Crypto</option>
-              <option value="bank">Bank account</option>
-              <option value="cash">Cash</option>
-              <option value="fund">Fund / ETF</option>
+              <option value="bank">Cuenta</option>
+              <option value="cash">Efectivo</option>
             </select>
           </div>
           <div class="fg"><label>Currency</label>
@@ -296,702 +242,397 @@ input:focus,select:focus{border-color:var(--blue);}
           <div class="fg"><label>Current value</label><input id="f-value" type="number" placeholder="0.00" inputmode="decimal"></div>
           <div class="fg"><label>Cost basis (opt.)</label><input id="f-cost" type="number" placeholder="Purchase price" inputmode="decimal"></div>
         </div>
-        <div class="fg" style="margin-bottom:4px;"><label>Notes (optional)</label><input id="f-notes" type="text" placeholder="Broker, wallet, bank…"></div>
+        <div class="fg" style="margin-bottom:4px;"><label>Notes (optional)</label><input id="f-notes" type="text" placeholder="Extra info…"></div>
         <div class="brow">
-          <button class="btn" onclick="showView('overview')">Cancel</button>
+          <button class="btn" onclick="showView('assets')">Cancel</button>
           <button class="btn bpri" onclick="addAsset()">Add asset</button>
         </div>
         <div class="errmsg" id="f-err"></div>
       </div>
     </div>
 
-    <!-- ══ SETTINGS ══ -->
+    <!-- SETTINGS -->
     <div class="view" id="view-settings">
-
-      <!-- SYNC -->
       <div class="stitle">Sync with Windows App</div>
       <div class="sync-sec">
         <div class="sync-row">
-          <div>
-            <div class="sync-lbl">GitHub Gist Sync</div>
-            <div class="sync-sub" id="sync-sub-lbl">Not connected</div>
-          </div>
-          <button class="btn bsm" id="sync-disconnect-btn" onclick="disconnectSync()" style="display:none;color:var(--err);">Disconnect</button>
+          <div><div style="font-size:14px;font-weight:500;">GitHub Gist Sync</div><div style="font-size:12px;color:var(--tx2);margin-top:2px;" id="ssub">Not connected</div></div>
+          <button class="btn bsm" id="sdisc" onclick="disconnectSync()" style="display:none;color:var(--err);">Disconnect</button>
         </div>
-        <div id="sync-setup">
-          <div class="fg" style="margin-bottom:10px;">
-            <label>GitHub Personal Access Token</label>
-            <input id="s-pat" type="password" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
-          </div>
+        <div id="ssetup">
+          <div class="fg" style="margin-bottom:10px;"><label>GitHub Personal Access Token</label><input id="spat" type="password" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off"></div>
           <button class="btn bpri bfull" onclick="connectSync()">🔗 Connect &amp; Sync</button>
         </div>
-        <div id="sync-connected" style="display:none;">
-          <button class="btn bpri bfull" onclick="syncNow()">⇄ Sync Now</button>
-        </div>
-        <div id="sync-msg" style="color:var(--tx2);font-size:13px;margin-top:8px;"></div>
+        <div id="sconn" style="display:none;"><button class="btn bpri bfull" onclick="syncNow()">⇄ Sync Now</button></div>
+        <div id="smsg" style="font-size:13px;margin-top:8px;"></div>
       </div>
-      <div class="card" style="font-size:12px;color:var(--tx2);line-height:1.7;margin-bottom:18px;">
-        To get a token: GitHub → Settings → Developer settings → Personal access tokens → Generate new token → select <strong>gist</strong> scope only.
-      </div>
+      <div class="card" style="font-size:12px;color:var(--tx2);line-height:1.7;margin-bottom:18px;">GitHub → Settings → Developer settings → Personal access tokens → Generate new token → select <strong>gist</strong> scope only.</div>
 
-      <!-- FX RATES -->
       <div class="stitle">Exchange Rates to USD</div>
       <div class="card">
-        <p style="font-size:13px;color:var(--tx2);margin-bottom:14px;">Update to keep totals accurate. Saved locally and synced.</p>
+        <p style="font-size:13px;color:var(--tx2);margin-bottom:14px;">Update to keep totals accurate.</p>
         <div id="fx-fields"></div>
         <div class="brow"><button class="btn bpri" onclick="saveFX()">Save rates</button></div>
-        <p class="fxnote">1 USD = 1 USD base. All values converted for overview &amp; performance.</p>
+        <p class="fxnote">1 USD = 1 USD base.</p>
       </div>
 
-      <!-- DATA -->
       <div class="stitle" style="margin-top:8px;">Data</div>
       <div class="card row-card" style="margin-bottom:8px;">
         <div><div style="font-weight:500;font-size:14px;">Export backup</div><div style="font-size:12px;color:var(--tx2);">JSON with full history</div></div>
         <button class="btn bsm" onclick="exportData()">Export</button>
       </div>
       <div class="card row-card">
-        <div><div style="font-weight:500;font-size:14px;">Clear all data</div><div style="font-size:12px;color:var(--tx2);">Removes everything permanently</div></div>
+        <div><div style="font-weight:500;font-size:14px;">Clear all data</div><div style="font-size:12px;color:var(--tx2);">Removes everything</div></div>
         <button class="btn bsm" style="color:var(--err);" onclick="clearAll()">Clear</button>
       </div>
     </div>
+  </div>
 
-  </div><!-- /scroll -->
-
-  <!-- BOTTOM NAV -->
   <nav id="nav">
-    <button class="ntab active" onclick="showView('overview')">
-      <span class="ni">🏠</span><span class="nl">Overview</span>
-    </button>
-    <button class="ntab" onclick="showView('performance')">
-      <span class="ni">📈</span><span class="nl">Performance</span>
-    </button>
-    <button class="ntab" onclick="showView('assets')">
-      <span class="ni">💼</span><span class="nl">Assets</span>
-    </button>
-    <button class="ntab" onclick="showView('add')">
-      <span class="ni">＋</span><span class="nl">Add</span>
-    </button>
-    <button class="ntab" onclick="showView('settings')">
-      <span class="ni">⚙️</span><span class="nl">Settings</span>
-    </button>
+    <button class="ntab active" onclick="showView('overview')"><span class="ni">🏠</span><span class="nl">Overview</span></button>
+    <button class="ntab" onclick="showView('performance')"><span class="ni">📈</span><span class="nl">Performance</span></button>
+    <button class="ntab" onclick="showView('report')"><span class="ni">🗒</span><span class="nl">Report</span></button>
+    <button class="ntab" onclick="showView('assets')"><span class="ni">💼</span><span class="nl">Assets</span></button>
+    <button class="ntab" onclick="showView('add')"><span class="ni">＋</span><span class="nl">Add</span></button>
+    <button class="ntab" onclick="showView('settings')"><span class="ni">⚙️</span><span class="nl">Settings</span></button>
   </nav>
-
-</div><!-- /app -->
+</div>
 
 <script>
-// ══════════════════════════════════════════════════════════════
-// CONSTANTS
-// ══════════════════════════════════════════════════════════════
-const PERIODS    = ['1W','1M','2M','3M','4M','6M','1Y','2Y','3Y','4Y','5Y','10Y','ALL'];
-const PERIOD_LBL = {ALL:'All'}; PERIODS.forEach(p=>{if(!PERIOD_LBL[p])PERIOD_LBL[p]=p;});
-const DEFAULT_FX = {USD:1,EUR:1.08,GBP:1.27,ARS:0.00088,BRL:0.18,BTC:95000,ETH:3200};
-const ICONS      = {stock:'📈',bond:'🏦',crypto:'🔷',bank:'🏧',cash:'💵',fund:'📊'};
-const CAT_COLORS = {stock:'#378ADD',bond:'#7F77DD',crypto:'#BA7517',bank:'#1D9E75',cash:'#5DCAA5',fund:'#D85A30'};
-const CAT_LBL    = {stock:'Stocks',bond:'Bonds',crypto:'Crypto',bank:'Bank',cash:'Cash',fund:'Funds'};
-const LINE_COLS  = ['#378ADD','#1D9E75','#BA7517','#D85A30','#7F77DD','#D4537E','#639922','#20B2AA'];
-const VIEW_TITLES= {overview:'Overview',performance:'Performance',assets:'Assets',add:'Add Asset',settings:'Settings'};
-const GIST_FILE  = 'patrimony-data.json';
+const PERIODS=['1W','1M','2M','3M','4M','6M','1Y','2Y','3Y','4Y','5Y','10Y','ALL'];
+const PERIOD_LBL={ALL:'All'};PERIODS.forEach(p=>{if(!PERIOD_LBL[p])PERIOD_LBL[p]=p;});
+const DEFAULT_FX={USD:1,EUR:1.08,GBP:1.27,ARS:0.00088,BRL:0.18,BTC:95000,ETH:3200};
+const ICONS={stock:'📈',cedear:'🌎',bond:'🏦',fund:'📊',crypto:'🔷',bank:'🏧',cash:'💵'};
+const CAT_COLORS={stock:'#378ADD',cedear:'#20B2AA',bond:'#7F77DD',fund:'#D85A30',crypto:'#BA7517',bank:'#1D9E75',cash:'#5DCAA5'};
+const CAT_LABELS={stock:'Acciones',cedear:'Cedears',bond:'Bonos',fund:'Fondos',crypto:'Crypto',bank:'Cuenta',cash:'Efectivo'};
+const LINE_COLS=['#378ADD','#1D9E75','#BA7517','#D85A30','#7F77DD','#D4537E','#639922','#20B2AA'];
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const GIST_FILE='patrimony-data.json';
+const VIEWS=['overview','performance','report','assets','add','settings'];
+const TITLES={overview:'Overview',performance:'Performance',report:'Monthly Report',assets:'Assets',add:'Add Asset',settings:'Settings'};
 
-// ══════════════════════════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════════════════════════
-let FX          = JSON.parse(localStorage.getItem('patrimony_fx') || JSON.stringify(DEFAULT_FX));
-let syncPAT     = localStorage.getItem('patrimony_pat') || '';
-let syncGistId  = localStorage.getItem('patrimony_gist_id') || '';
-let perfPeriod  = '1M';
-let lineMode    = 'portfolio';
-let cmpType     = 'assets';
-let cmpItems    = [];
-let currentView = 'overview';
-let isSyncing   = false;
+let FX=JSON.parse(localStorage.getItem('patrimony_fx')||JSON.stringify(DEFAULT_FX));
+let snapshots=JSON.parse(localStorage.getItem('patrimony_snaps')||'[]');
+let perfPeriod='1M',lineMode='portfolio',cmpType='assets',cmpItems=[];
+let sPAT=localStorage.getItem('patrimony_pat')||'';
+let sGistId=localStorage.getItem('patrimony_gist_id')||'';
+let sBusy=false,lastReport='',currentView='overview';
 
-// ══════════════════════════════════════════════════════════════
-// LOAD & MIGRATE
-// ══════════════════════════════════════════════════════════════
-function todayStr(){ return new Date().toISOString().slice(0,10); }
-
+function todayStr(){return new Date().toISOString().slice(0,10);}
 function migrateAsset(a){
-  if(!a.history||!a.history.length){
-    const d = a.addedAt ? new Date(a.addedAt).toISOString().slice(0,10) : todayStr();
-    a.history = [{value:a.value,date:d}];
-  }
-  a.history.sort((x,y)=>x.date.localeCompare(y.date));
-  return a;
+  if(!a.history||!a.history.length){const d=a.addedAt?new Date(a.addedAt).toISOString().slice(0,10):todayStr();a.history=[{value:a.value,date:d}];}
+  if(a.broker===undefined)a.broker='';
+  a.history.sort((x,y)=>x.date.localeCompare(y.date));return a;
 }
-
 let assets;
-const _v3=localStorage.getItem('patrimony_v3');
-const _v2=localStorage.getItem('patrimony_v2');
-if(_v3)      assets=JSON.parse(_v3).map(migrateAsset);
-else if(_v2) assets=JSON.parse(_v2).map(migrateAsset);
-else         assets=[];
+const _v3=localStorage.getItem('patrimony_v3'),_v2=localStorage.getItem('patrimony_v2');
+if(_v3)assets=JSON.parse(_v3).map(migrateAsset);
+else if(_v2)assets=JSON.parse(_v2).map(migrateAsset);
+else assets=[];
 
-function localSave(){
-  localStorage.setItem('patrimony_v3',JSON.stringify(assets));
-  localStorage.setItem('patrimony_ts',String(Date.now()));
-}
-localSave();
+function save(){localStorage.setItem('patrimony_v3',JSON.stringify(assets));localStorage.setItem('patrimony_ts',String(Date.now()));if(sPAT&&sGistId)doPush().catch(()=>{});}
+save();
 
-// ══════════════════════════════════════════════════════════════
-// UTILS
-// ══════════════════════════════════════════════════════════════
-function toUSD(v,c){ return v*(FX[c]||1); }
-function fmtUSD(n){ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n); }
-function fmt(v,c){
-  if(c==='BTC'||c==='ETH') return v.toFixed(4)+' '+c;
-  const cur=['ARS','USD','EUR','GBP','BRL'].includes(c)?c:'USD';
-  return new Intl.NumberFormat('en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(v);
-}
-function catBadge(cat){
-  const m={stock:['bi','Stock'],bond:['bi','Bond'],fund:['bi','Fund'],crypto:['bc','Crypto'],bank:['bb','Bank'],cash:['bb','Cash']};
-  const[cls,lbl]=m[cat]||['bi',cat];
-  return `<span class="badge ${cls}">${lbl}</span>`;
-}
-function isDark(){ return window.matchMedia('(prefers-color-scheme:dark)').matches; }
-function cTh(){
-  return{grid:isDark()?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.06)',
-         tick:isDark()?'#666662':'#9b9b96',
-         zero:isDark()?'rgba(255,255,255,0.2)':'rgba(0,0,0,0.14)'};
-}
-function getPeriodStart(p){
-  if(p==='ALL') return new Date(0);
-  const d=new Date();
-  ({
-    '1W':()=>d.setDate(d.getDate()-7),'1M':()=>d.setMonth(d.getMonth()-1),
-    '2M':()=>d.setMonth(d.getMonth()-2),'3M':()=>d.setMonth(d.getMonth()-3),
-    '4M':()=>d.setMonth(d.getMonth()-4),'6M':()=>d.setMonth(d.getMonth()-6),
-    '1Y':()=>d.setFullYear(d.getFullYear()-1),'2Y':()=>d.setFullYear(d.getFullYear()-2),
-    '3Y':()=>d.setFullYear(d.getFullYear()-3),'4Y':()=>d.setFullYear(d.getFullYear()-4),
-    '5Y':()=>d.setFullYear(d.getFullYear()-5),'10Y':()=>d.setFullYear(d.getFullYear()-10),
-  })[p]();
-  return d;
-}
-function valAt(asset,dateStr){
-  let v=null;
-  for(const h of asset.history||[]){if(h.date<=dateStr)v=h.value;else break;}
-  return v;
-}
-function fmtLbl(dateStr,period){
-  const d=new Date(dateStr+'T12:00:00');
-  if(['1W','1M','2M','3M'].includes(period)) return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-  if(['4M','6M','1Y','2Y','3Y'].includes(period)) return d.toLocaleDateString('en-US',{month:'short',year:'2-digit'});
-  return String(d.getFullYear());
-}
-function collectDates(list,s,e){
-  const set=new Set([s,e]);
-  list.forEach(a=>(a.history||[]).forEach(h=>{if(h.date>=s&&h.date<=e)set.add(h.date);}));
-  return[...set].sort();
-}
+function toUSD(v,c){return v*(FX[c]||1);}
+function fmtUSD(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);}
+function fmt(v,c){if(c==='BTC'||c==='ETH')return v.toFixed(4)+' '+c;const cur=['ARS','USD','EUR','GBP','BRL'].includes(c)?c:'USD';return new Intl.NumberFormat('en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(v);}
+function fmtES(n,dec=2){return n.toLocaleString('es-AR',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function fmtK(n){const a=Math.abs(n);if(a>=1000000)return fmtES(n/1000000,2)+'M';if(a>=1000)return fmtES(n/1000,1)+'k';return fmtES(n,0);}
+function catBadge(cat){const m={stock:'bi',cedear:'bb',bond:'bi',fund:'bi',crypto:'bc',bank:'bb',cash:'bb'};return`<span class="badge ${m[cat]||'bi'}">${CAT_LABELS[cat]||cat}</span>`;}
+function isDark(){return window.matchMedia('(prefers-color-scheme:dark)').matches;}
+function cTh(){return{grid:isDark()?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.06)',tick:isDark()?'#666662':'#9b9b96',zero:isDark()?'rgba(255,255,255,0.2)':'rgba(0,0,0,0.14)'};}
+function getPeriodStart(p){if(p==='ALL')return new Date(0);const d=new Date();({'1W':()=>d.setDate(d.getDate()-7),'1M':()=>d.setMonth(d.getMonth()-1),'2M':()=>d.setMonth(d.getMonth()-2),'3M':()=>d.setMonth(d.getMonth()-3),'4M':()=>d.setMonth(d.getMonth()-4),'6M':()=>d.setMonth(d.getMonth()-6),'1Y':()=>d.setFullYear(d.getFullYear()-1),'2Y':()=>d.setFullYear(d.getFullYear()-2),'3Y':()=>d.setFullYear(d.getFullYear()-3),'4Y':()=>d.setFullYear(d.getFullYear()-4),'5Y':()=>d.setFullYear(d.getFullYear()-5),'10Y':()=>d.setFullYear(d.getFullYear()-10)})[p]();return d;}
+function valAt(a,d){let v=null;for(const h of a.history||[]){if(h.date<=d)v=h.value;else break;}return v;}
+function fmtLbl(d,p){const dt=new Date(d+'T12:00:00');if(['1W','1M','2M','3M'].includes(p))return dt.toLocaleDateString('en-US',{month:'short',day:'numeric'});if(['4M','6M','1Y','2Y','3Y'].includes(p))return dt.toLocaleDateString('en-US',{month:'short',year:'2-digit'});return String(dt.getFullYear());}
+function collectDates(list,s,e){const set=new Set([s,e]);list.forEach(a=>(a.history||[]).forEach(h=>{if(h.date>=s&&h.date<=e)set.add(h.date);}));return[...set].sort();}
+function groupBy(arr,fn){const m=new Map();arr.forEach(item=>{const k=fn(item);if(!m.has(k))m.set(k,[]);m.get(k).push(item);});return m;}
+function groupGain(list,dates,ss){const base={};list.forEach(a=>{const v=valAt(a,ss);base[a.name]=v!==null?toUSD(v,a.currency):null;});return dates.map(d=>{let g=0,ok=false;list.forEach(a=>{if(base[a.name]===null)return;const v=valAt(a,d);if(v!==null){g+=toUSD(v,a.currency)-base[a.name];ok=true;}});return ok?g:null;});}
+function singleGain(asset,dates,ss){const first=(asset.history||[])[0]?.date||todayStr();const eff=first>ss?first:ss;const bv=valAt(asset,eff);if(bv===null)return dates.map(()=>null);const bu=toUSD(bv,asset.currency);return dates.map(d=>{if(d<eff)return null;const v=valAt(asset,d);return v!==null?toUSD(v,asset.currency)-bu:null;});}
+function pctGain(list,ss){let base=0,now=0,n=0;list.forEach(a=>{const v=valAt(a,ss);if(v===null)return;base+=toUSD(v,a.currency);now+=toUSD(a.value,a.currency);n++;});if(!n||base===0)return null;return(now-base)/base*100;}
 
-// ══════════════════════════════════════════════════════════════
-// PERFORMANCE DATA
-// ══════════════════════════════════════════════════════════════
-function groupGain(list,dates,startStr){
-  const base={};
-  list.forEach(a=>{const v=valAt(a,startStr);base[a.name]=v!==null?toUSD(v,a.currency):null;});
-  return dates.map(d=>{
-    let g=0,ok=false;
-    list.forEach(a=>{
-      if(base[a.name]===null)return;
-      const v=valAt(a,d);
-      if(v!==null){g+=toUSD(v,a.currency)-base[a.name];ok=true;}
-    });
-    return ok?g:null;
-  });
-}
-function singleGain(asset,dates,startStr){
-  const first=(asset.history||[])[0]?.date||todayStr();
-  const eff=first>startStr?first:startStr;
-  const bv=valAt(asset,eff);
-  if(bv===null)return dates.map(()=>null);
-  const bu=toUSD(bv,asset.currency);
-  return dates.map(d=>{
-    if(d<eff)return null;
-    const v=valAt(asset,d);
-    return v!==null?toUSD(v,asset.currency)-bu:null;
-  });
-}
-function pctGain(list,startStr){
-  let base=0,now=0,n=0;
-  list.forEach(a=>{
-    const v0=valAt(a,startStr);
-    if(v0===null)return;
-    base+=toUSD(v0,a.currency);now+=toUSD(a.value,a.currency);n++;
-  });
-  if(!n||base===0)return null;
-  return(now-base)/base*100;
-}
-
-// ══════════════════════════════════════════════════════════════
-// VIEW ROUTER
-// ══════════════════════════════════════════════════════════════
 function showView(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.ntab').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
-  const idx=['overview','performance','assets','add','settings'].indexOf(v);
-  if(idx>=0)document.querySelectorAll('.ntab')[idx].classList.add('active');
-  document.getElementById('hdr-title').textContent=VIEW_TITLES[v]||v;
+  const idx=VIEWS.indexOf(v);if(idx>=0)document.querySelectorAll('.ntab')[idx].classList.add('active');
+  document.getElementById('hdr-title').textContent=TITLES[v]||v;
   document.getElementById('scroll').scrollTop=0;
   currentView=v;
-  if(v==='overview')    renderOverview();
-  if(v==='performance') renderPerformance();
-  if(v==='assets')      renderAssets();
-  if(v==='settings')    {renderFX();renderSyncUI();}
+  if(v==='overview')renderOverview();
+  if(v==='performance')renderPerformance();
+  if(v==='report')renderReportTab();
+  if(v==='assets')renderAssets();
+  if(v==='settings'){renderFX();renderSyncUI();}
 }
-function refreshCurrentView(){ showView(currentView); }
 
-// ══════════════════════════════════════════════════════════════
-// OVERVIEW
-// ══════════════════════════════════════════════════════════════
 function renderOverview(){
   const total=assets.reduce((s,a)=>s+toUSD(a.value,a.currency),0);
   const costB=assets.reduce((s,a)=>s+(a.cost?toUSD(a.cost,a.currency):0),0);
-  const gain=costB>0?total-costB:null;
-  const gPct=costB>0?(total-costB)/costB*100:null;
-
-  document.getElementById('ov-metrics').innerHTML=`
-    <div class="met"><div class="ml">Total (USD)</div><div class="mv">${fmtUSD(total)}</div></div>
-    <div class="met"><div class="ml">Assets</div><div class="mv">${assets.length}</div></div>
-    ${gain!==null?`<div class="met full">
-      <div class="ml">vs Cost basis</div>
-      <div class="mv ${gain>=0?'pos':'neg'}">${gain>=0?'+':''}${fmtUSD(gain)}</div>
-      <div class="ms ${gain>=0?'pos':'neg'}">${gain>=0?'+':''}${gPct.toFixed(1)}%</div>
-    </div>`:''}
-  `;
-
-  const bycat={};
-  assets.forEach(a=>{bycat[a.category]=(bycat[a.category]||0)+toUSD(a.value,a.currency);});
-  document.getElementById('ov-alloc').innerHTML=total===0
-    ?'<div style="text-align:center;padding:1rem;color:var(--tx2);font-size:13px;">No assets yet</div>'
-    :Object.entries(bycat).sort((a,b)=>b[1]-a[1]).map(([cat,val])=>{
-        const pct=val/total*100;
-        return`<div class="alr"><div class="all">${CAT_LBL[cat]||cat}</div>
-        <div class="alb"><div class="alf" style="width:${pct.toFixed(1)}%;background:${CAT_COLORS[cat]||'#888'};"></div></div>
-        <div class="alp">${pct.toFixed(0)}%</div></div>`;
-      }).join('');
-
-  const bycur={};
-  assets.forEach(a=>{bycur[a.currency]=(bycur[a.currency]||0)+toUSD(a.value,a.currency);});
+  const gain=costB>0?total-costB:null,gainPct=costB>0?(total-costB)/costB*100:null;
+  document.getElementById('ov-metrics').innerHTML=`<div class="met"><div class="ml">Total (USD)</div><div class="mv">${fmtUSD(total)}</div></div><div class="met"><div class="ml">Assets</div><div class="mv">${assets.length}</div></div>${gain!==null?`<div class="met full"><div class="ml">vs Cost basis</div><div class="mv ${gain>=0?'pos':'neg'}">${gain>=0?'+':''}${fmtUSD(gain)}</div><div class="ms ${gain>=0?'pos':'neg'}">${gain>=0?'+':''}${gainPct.toFixed(1)}%</div></div>`:''}`;
+  const bycat={};assets.forEach(a=>{bycat[a.category]=(bycat[a.category]||0)+toUSD(a.value,a.currency);});
+  document.getElementById('ov-alloc').innerHTML=total===0?'<div style="text-align:center;padding:1rem;color:var(--tx2);font-size:13px;">No assets yet</div>':Object.entries(bycat).sort((a,b)=>b[1]-a[1]).map(([cat,val])=>{const pct=val/total*100;return`<div class="alr"><div class="all">${CAT_LABELS[cat]||cat}</div><div class="alb"><div class="alf" style="width:${pct.toFixed(1)}%;background:${CAT_COLORS[cat]||'#888'};"></div></div><div class="alp">${pct.toFixed(0)}%</div></div>`;}).join('');
+  const bycur={};assets.forEach(a=>{bycur[a.currency]=(bycur[a.currency]||0)+toUSD(a.value,a.currency);});
   const lbs=Object.keys(bycur),vs=Object.values(bycur);
-  const ex=Chart.getChart('ov-donut');if(ex)ex.destroy();
-  if(!lbs.length)return;
+  const ex=Chart.getChart('ov-donut');if(ex)ex.destroy();if(!lbs.length)return;
   const{tick}=cTh();
-  new Chart(document.getElementById('ov-donut'),{
-    type:'doughnut',
-    data:{labels:lbs,datasets:[{data:vs,backgroundColor:lbs.map((_,i)=>LINE_COLS[i%LINE_COLS.length]),borderWidth:2,borderColor:'transparent'}]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:true,position:'right',labels:{boxWidth:11,font:{size:11},color:tick}},
-        tooltip:{callbacks:{label:c=>` ${c.label}: ${fmtUSD(c.raw)}`}}}}
-  });
+  new Chart(document.getElementById('ov-donut'),{type:'doughnut',data:{labels:lbs,datasets:[{data:vs,backgroundColor:lbs.map((_,i)=>LINE_COLS[i%LINE_COLS.length]),borderWidth:2,borderColor:'transparent'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'right',labels:{boxWidth:11,font:{size:11},color:tick}},tooltip:{callbacks:{label:c=>` ${c.label}: ${fmtUSD(c.raw)}`}}}}});
 }
 
-// ══════════════════════════════════════════════════════════════
-// PERFORMANCE
-// ══════════════════════════════════════════════════════════════
 function renderPerformance(){
-  document.getElementById('period-bar').innerHTML=
-    PERIODS.map(p=>`<button class="pp ${p===perfPeriod?'active':''}" onclick="setPeriod('${p}')">${PERIOD_LBL[p]}</button>`).join('');
-  renderLineChart();
-  refreshCmpSel();
-  renderBarChart();
+  document.getElementById('period-bar').innerHTML=PERIODS.map(p=>`<button class="pp ${p===perfPeriod?'active':''}" onclick="setPeriod('${p}')">${PERIOD_LBL[p]}</button>`).join('');
+  renderLineChart();refreshCmpSel();renderBarChart();
 }
-function setPeriod(p){
-  perfPeriod=p;
-  document.querySelectorAll('.pp').forEach((el,i)=>el.classList.toggle('active',PERIODS[i]===p));
-  renderLineChart();renderBarChart();
-}
-function setLineMode(m){
-  lineMode=m;
-  document.getElementById('line-tg').querySelectorAll('.tgb').forEach((b,i)=>b.classList.toggle('active',['portfolio','categories','assets'][i]===m));
-  renderLineChart();
-}
+function setPeriod(p){perfPeriod=p;document.querySelectorAll('.pp').forEach((el,i)=>el.classList.toggle('active',PERIODS[i]===p));renderLineChart();renderBarChart();}
+function setLineMode(m){lineMode=m;document.getElementById('line-tg').querySelectorAll('.tgb').forEach((b,i)=>b.classList.toggle('active',['portfolio','categories','assets'][i]===m));renderLineChart();}
 function renderLineChart(){
-  const cv=document.getElementById('perf-line');
-  const em=document.getElementById('line-empty');
+  const cv=document.getElementById('perf-line'),em=document.getElementById('line-empty');
   const ex=Chart.getChart('perf-line');if(ex)ex.destroy();
-  const s=getPeriodStart(perfPeriod);
-  const ss=s.toISOString().slice(0,10),es=todayStr();
-  const{grid,tick,zero}=cTh();
-
-  let groups=[];
-  if(lineMode==='portfolio'){
-    groups=[{label:'Portfolio',list:assets,color:LINE_COLS[0],fill:true,single:false}];
-  }else if(lineMode==='categories'){
-    const cats=[...new Set(assets.map(a=>a.category))];
-    groups=cats.map(cat=>({label:CAT_LBL[cat]||cat,list:assets.filter(a=>a.category===cat),color:CAT_COLORS[cat]||'#888',fill:false,single:false}));
-  }else{
-    const top=[...assets].sort((a,b)=>toUSD(b.value,b.currency)-toUSD(a.value,a.currency)).slice(0,8);
-    groups=top.map((a,i)=>({label:a.name,list:[a],color:LINE_COLS[i%LINE_COLS.length],fill:false,single:true}));
-  }
+  const ss=getPeriodStart(perfPeriod).toISOString().slice(0,10),es=todayStr();
+  const{grid,tick,zero}=cTh();let groups=[];
+  if(lineMode==='portfolio')groups=[{label:'Portfolio',list:assets,color:LINE_COLS[0],fill:true,single:false}];
+  else if(lineMode==='categories')[...new Set(assets.map(a=>a.category))].forEach(cat=>groups.push({label:CAT_LABELS[cat]||cat,list:assets.filter(a=>a.category===cat),color:CAT_COLORS[cat]||'#888',fill:false,single:false}));
+  else[...assets].sort((a,b)=>toUSD(b.value,b.currency)-toUSD(a.value,a.currency)).slice(0,8).forEach((a,i)=>groups.push({label:a.name,list:[a],color:LINE_COLS[i%LINE_COLS.length],fill:false,single:true}));
   if(!groups.length){cv.style.display='none';em.style.display='block';return;}
-
   const dates=collectDates(groups.flatMap(g=>g.list),ss,es);
-  const datasets=groups.map(g=>{
-    const data=g.single?singleGain(g.list[0],dates,ss):groupGain(g.list,dates,ss);
-    if(!data.some(v=>v!==null))return null;
-    const pr=dates.length>15?0:dates.length>6?2:4;
-    return{label:g.label,data,borderColor:g.color,backgroundColor:g.fill?g.color+'18':'transparent',
-      fill:g.fill,tension:0.35,pointRadius:pr,pointHoverRadius:pr+2,borderWidth:2,spanGaps:true};
-  }).filter(Boolean);
-
+  const datasets=groups.map(g=>{const data=g.single?singleGain(g.list[0],dates,ss):groupGain(g.list,dates,ss);if(!data.some(v=>v!==null))return null;const pr=dates.length>15?0:3;return{label:g.label,data,borderColor:g.color,backgroundColor:g.fill?g.color+'18':'transparent',fill:g.fill,tension:0.35,pointRadius:pr,borderWidth:2,spanGaps:true};}).filter(Boolean);
   if(!datasets.length){cv.style.display='none';em.style.display='block';return;}
   cv.style.display='block';em.style.display='none';
-
-  new Chart(cv,{
-    type:'line',
-    data:{labels:dates.map(d=>fmtLbl(d,perfPeriod)),datasets},
-    options:{responsive:true,maintainAspectRatio:false,
-      interaction:{mode:'index',intersect:false},
-      plugins:{
-        legend:{display:datasets.length>1,labels:{boxWidth:12,font:{size:11},color:tick}},
-        tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.raw>=0?'+':''}${fmtUSD(c.raw)}`}}
-      },
-      scales:{
-        x:{grid:{color:grid},ticks:{color:tick,maxTicksLimit:6,maxRotation:20}},
-        y:{grid:{color:ctx=>ctx.tick.value===0?zero:grid,lineWidth:ctx=>ctx.tick.value===0?1.5:0.5},
-          ticks:{color:tick,callback:v=>(v>=0?'+':'')+fmtUSD(v),maxTicksLimit:5},
-          afterDataLimits(s){s.max=Math.max(s.max||0,0);s.min=Math.min(s.min||0,0);}}
-      }
-    }
-  });
+  new Chart(cv,{type:'line',data:{labels:dates.map(d=>fmtLbl(d,perfPeriod)),datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:datasets.length>1,labels:{boxWidth:11,font:{size:10},color:tick}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.raw>=0?'+':''}${fmtUSD(c.raw)}`}}},scales:{x:{grid:{color:grid},ticks:{color:tick,maxTicksLimit:6,maxRotation:20}},y:{grid:{color:ctx=>ctx.tick.value===0?zero:grid,lineWidth:ctx=>ctx.tick.value===0?1.5:0.5},ticks:{color:tick,callback:v=>(v>=0?'+':'')+fmtUSD(v),maxTicksLimit:5},afterDataLimits(s){s.max=Math.max(s.max||0,0);s.min=Math.min(s.min||0,0);}}}}});
 }
-
-// Compare bar
-function setCmpType(t){
-  cmpType=t;cmpItems=[];
-  document.getElementById('cmp-tg').querySelectorAll('.tgb').forEach((b,i)=>b.classList.toggle('active',['assets','categories'][i]===t));
-  refreshCmpSel();renderCmpPills();renderBarChart();
-}
-function refreshCmpSel(){
-  const sel=document.getElementById('cmp-sel');
-  const opts=cmpType==='assets'?assets.map(a=>a.name):[...new Set(assets.map(a=>a.category))].map(c=>CAT_LBL[c]||c);
-  sel.innerHTML=`<option value="">Select…</option>`+opts.filter(o=>!cmpItems.includes(o)).map(o=>`<option value="${o}">${o}</option>`).join('');
-}
-function addCmpItem(){
-  const v=document.getElementById('cmp-sel').value;
-  if(!v||cmpItems.includes(v))return;
-  cmpItems.push(v);refreshCmpSel();renderCmpPills();renderBarChart();
-}
-function removeCmpItem(item){
-  cmpItems=cmpItems.filter(x=>x!==item);refreshCmpSel();renderCmpPills();renderBarChart();
-}
+function setCmpType(t){cmpType=t;cmpItems=[];document.getElementById('cmp-tg').querySelectorAll('.tgb').forEach((b,i)=>b.classList.toggle('active',['assets','categories'][i]===t));refreshCmpSel();renderCmpPills();renderBarChart();}
+function refreshCmpSel(){const sel=document.getElementById('cmp-sel');const opts=cmpType==='assets'?assets.map(a=>a.name):[...new Set(assets.map(a=>a.category))].map(c=>CAT_LABELS[c]||c);sel.innerHTML=`<option value="">Select…</option>`+opts.filter(o=>!cmpItems.includes(o)).map(o=>`<option value="${o}">${o}</option>`).join('');}
+function addCmpItem(){const v=document.getElementById('cmp-sel').value;if(!v||cmpItems.includes(v))return;cmpItems.push(v);refreshCmpSel();renderCmpPills();renderBarChart();}
+function removeCmpItem(item){cmpItems=cmpItems.filter(x=>x!==item);refreshCmpSel();renderCmpPills();renderBarChart();}
 function clearCmp(){cmpItems=[];refreshCmpSel();renderCmpPills();renderBarChart();}
-function renderCmpPills(){
-  document.getElementById('cmp-pills').innerHTML=cmpItems.map((item,i)=>{
-    const c=LINE_COLS[i%LINE_COLS.length];
-    return`<div class="cpill" style="background:${c}22;border-color:${c}66;color:${c};">
-      <span>${item}</span><button onclick="removeCmpItem(${JSON.stringify(item)})">×</button></div>`;
-  }).join('');
-}
+function renderCmpPills(){document.getElementById('cmp-pills').innerHTML=cmpItems.map((item,i)=>{const c=LINE_COLS[i%LINE_COLS.length];return`<div class="cpill" style="background:${c}22;border-color:${c}66;color:${c};"><span>${item}</span><button onclick="removeCmpItem(${JSON.stringify(item)})">×</button></div>`;}).join('');}
 function renderBarChart(){
-  const cv=document.getElementById('perf-bar');
-  const em=document.getElementById('bar-empty');
+  const cv=document.getElementById('perf-bar'),em=document.getElementById('bar-empty');
   const ex=Chart.getChart('perf-bar');if(ex)ex.destroy();
   if(!cmpItems.length){cv.style.display='none';em.style.display='block';em.textContent='Select items above to compare.';return;}
-  const ss=getPeriodStart(perfPeriod).toISOString().slice(0,10);
-  const{grid,tick,zero}=cTh();
-  const results=cmpItems.map((item,i)=>{
-    const list=cmpType==='assets'?assets.filter(a=>a.name===item):assets.filter(a=>(CAT_LBL[a.category]||a.category)===item);
-    const pct=pctGain(list,ss);
-    return{label:item,pct,color:LINE_COLS[i%LINE_COLS.length]};
-  }).filter(r=>r.pct!==null).sort((a,b)=>b.pct-a.pct);
+  const ss=getPeriodStart(perfPeriod).toISOString().slice(0,10);const{grid,tick,zero}=cTh();
+  const results=cmpItems.map((item,i)=>{const list=cmpType==='assets'?assets.filter(a=>a.name===item):assets.filter(a=>(CAT_LABELS[a.category]||a.category)===item);const pct=pctGain(list,ss);return{label:item,pct,color:LINE_COLS[i%LINE_COLS.length]};}).filter(r=>r.pct!==null).sort((a,b)=>b.pct-a.pct);
   if(!results.length){cv.style.display='none';em.style.display='block';em.textContent='No history data for this period yet.';return;}
   cv.style.display='block';em.style.display='none';
-  new Chart(cv,{
-    type:'bar',
-    data:{labels:results.map(r=>r.label),datasets:[{data:results.map(r=>r.pct),backgroundColor:results.map(r=>r.color+'bb'),borderColor:results.map(r=>r.color),borderWidth:1.5,borderRadius:5}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw>=0?'+':''}${c.raw.toFixed(2)}%`}}},
-      scales:{
-        x:{grid:{color:ctx=>ctx.tick.value===0?zero:grid,lineWidth:ctx=>ctx.tick.value===0?1.5:0.5},
-          ticks:{color:tick,callback:v=>(v>=0?'+':'')+v.toFixed(1)+'%',maxTicksLimit:5},
-          afterDataLimits(s){s.max=Math.max(s.max||0,0);s.min=Math.min(s.min||0,0);}},
-        y:{grid:{display:false},ticks:{color:tick,font:{size:11}}}
-      }
-    }
-  });
+  new Chart(cv,{type:'bar',data:{labels:results.map(r=>r.label),datasets:[{data:results.map(r=>r.pct),backgroundColor:results.map(r=>r.color+'bb'),borderColor:results.map(r=>r.color),borderWidth:1.5,borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw>=0?'+':''}${c.raw.toFixed(2)}%`}}},scales:{x:{grid:{color:ctx=>ctx.tick.value===0?zero:grid,lineWidth:ctx=>ctx.tick.value===0?1.5:0.5},ticks:{color:tick,callback:v=>(v>=0?'+':'')+v.toFixed(1)+'%',maxTicksLimit:5},afterDataLimits(s){s.max=Math.max(s.max||0,0);s.min=Math.min(s.min||0,0);}},y:{grid:{display:false},ticks:{color:tick,font:{size:11}}}}}});
 }
 
-// ══════════════════════════════════════════════════════════════
+// MONTHLY REPORT
+function renderReportTab(){
+  renderReportAssets();renderSnapshots();
+  const lastSnap=getLastSnapshot();
+  if(lastSnap){document.getElementById('r-last').value=lastSnap.total.toFixed(2);const d=new Date(lastSnap.month+'-01');document.getElementById('r-lastlbl').textContent=`${MESES[d.getMonth()]} anterior (USD)`;}
+  else{document.getElementById('r-lastlbl').textContent='Mes anterior (USD)';document.getElementById('r-last').value='';}
+}
+function renderReportAssets(){
+  const container=document.getElementById('r-asset-groups');
+  if(!assets.length){container.innerHTML='<div class="empty">No assets yet.</div>';return;}
+  const byBroker=groupBy(assets,a=>a.broker||'Sin broker');
+  let html='';
+  for(const[broker,bAssets]of byBroker){
+    html+=`<div class="rpt-broker-hd">🏛 ${broker}</div>`;
+    bAssets.forEach(a=>{
+      const gi=assets.indexOf(a);
+      html+=`<div class="rpt-asset-item">
+        <div class="rpt-asset-name"><div class="n">${a.name}</div><div class="s">${CAT_LABELS[a.category]||a.category}</div></div>
+        <div class="rpt-val-wrap"><input type="number" id="rv-${gi}" value="${a.value}" min="0" step="any" inputmode="decimal"><span class="rpt-cur">${a.currency}</span></div>
+      </div>`;
+    });
+  }
+  container.innerHTML=html;
+}
+function generateReport(){
+  const today=todayStr();let changed=false;
+  assets.forEach((a,i)=>{const input=document.getElementById('rv-'+i);if(!input)return;const nv=parseFloat(input.value);if(!isNaN(nv)&&nv>=0&&nv!==a.value){a.value=nv;if(!a.history)a.history=[];const last=a.history[a.history.length-1];if(last&&last.date===today)last.value=nv;else a.history.push({value:nv,date:today});changed=true;}});
+  if(changed)save();
+  const rate=parseFloat(document.getElementById('r-rate').value);
+  const savings=parseFloat(document.getElementById('r-savings').value)||0;
+  const lastTotal=parseFloat(document.getElementById('r-last').value)||0;
+  if(!rate||rate<=0){alert('Ingresá el tipo de cambio (1 USD = ? ARS).');return;}
+  const text=buildReportText(rate,savings,lastTotal);
+  lastReport=text;
+  document.getElementById('r-text').textContent=text;
+  document.getElementById('r-output-section').style.display='block';
+  setTimeout(()=>document.getElementById('r-output-section').scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+function buildReportText(rate,savings,lastTotal){
+  const now=new Date();const monthName=MESES[now.getMonth()];const year=now.getFullYear();
+  const totalUSD=assets.reduce((s,a)=>s+toUSD(a.value,a.currency),0);
+  const arsAssets=assets.filter(a=>a.currency==='ARS');
+  const usdAssets=assets.filter(a=>a.currency!=='ARS');
+  const arsTotal=arsAssets.reduce((s,a)=>s+a.value,0);
+  const arsTotalUSD=arsTotal/rate;
+  const usdTotal=usdAssets.reduce((s,a)=>s+toUSD(a.value,a.currency),0);
+  const lines=[];
+  lines.push(`${monthName} ${year}`);lines.push('');
+  if(arsAssets.length>0){
+    lines.push(`Pesos: (${fmtK(arsTotal)}) (${fmtES(arsTotalUSD)} USD) — ${fmtES(totalUSD>0?arsTotalUSD/totalUSD*100:0)}%`);
+    for(const[broker,bAssets]of groupBy(arsAssets,a=>a.broker||'Sin broker')){
+      const bTotal=bAssets.reduce((s,a)=>s+a.value,0);
+      lines.push(`  ${broker} (${fmtK(bTotal)}) ${fmtES(totalUSD>0?(bTotal/rate)/totalUSD*100:0)}%`);
+      for(const[cat,cAssets]of groupBy(bAssets,a=>a.category)){lines.push(`    – ${fmtK(cAssets.reduce((s,a)=>s+a.value,0))} ${CAT_LABELS[cat]||cat}`);}
+    }
+    lines.push('');
+  }
+  if(usdAssets.length>0){
+    lines.push(`Dólares: (${fmtES(usdTotal)}) — ${fmtES(totalUSD>0?usdTotal/totalUSD*100:0)}%`);
+    for(const[broker,bAssets]of groupBy(usdAssets,a=>a.broker||'Sin broker')){
+      const bTotal=bAssets.reduce((s,a)=>s+toUSD(a.value,a.currency),0);
+      lines.push(`  ${broker} (${fmtES(bTotal)}) ${fmtES(totalUSD>0?bTotal/totalUSD*100:0)}%`);
+      for(const[cat,cAssets]of groupBy(bAssets,a=>a.category)){lines.push(`    – ${fmtES(cAssets.reduce((s,a)=>s+toUSD(a.value,a.currency),0))} ${CAT_LABELS[cat]||cat}`);}
+    }
+    lines.push('');
+  }
+  lines.push(`Total = ${fmtES(totalUSD)} USD (1 USD = ${fmtES(rate,0)} ARS = ${fmtK(totalUSD*rate)} ARS)`);
+  if(savings>0)lines.push(`Ahorro mensual: ${fmtES(savings)} USD`);
+  if(lastTotal>0){const gain=totalUSD-savings-lastTotal;lines.push(`Ganancia inversiones: ${fmtES(gain)} USD (${fmtES(lastTotal>0?gain/lastTotal*100:0)}%)`);}
+  return lines.join('\n');
+}
+function copyReport(){
+  if(!lastReport)return;
+  const btn=event.target;const orig=btn.textContent;
+  const done=()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent=orig,2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(done).catch(()=>{fallbackCopy();done();});}
+  else{fallbackCopy();done();}
+}
+function fallbackCopy(){const ta=document.createElement('textarea');ta.value=lastReport;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);}
+function saveBaseline(){
+  const monthKey=new Date().toISOString().slice(0,7);
+  const totalUSD=assets.reduce((s,a)=>s+toUSD(a.value,a.currency),0);
+  snapshots=snapshots.filter(s=>s.month!==monthKey);
+  snapshots.push({month:monthKey,total:totalUSD,ts:Date.now()});
+  snapshots.sort((a,b)=>a.month.localeCompare(b.month));
+  localStorage.setItem('patrimony_snaps',JSON.stringify(snapshots));
+  renderSnapshots();
+  const btn=event.target;const orig=btn.textContent;btn.textContent='✓ Saved!';setTimeout(()=>btn.textContent=orig,2000);
+}
+function getLastSnapshot(){const cm=new Date().toISOString().slice(0,7);const prev=snapshots.filter(s=>s.month<cm);return prev.length>0?prev[prev.length-1]:null;}
+function renderSnapshots(){
+  const el=document.getElementById('r-snapshots');
+  if(!snapshots.length){el.innerHTML='<div class="empty" style="padding:1rem 0;">No baselines saved yet.</div>';return;}
+  el.innerHTML=[...snapshots].reverse().map(s=>{const d=new Date(s.month+'-01');return`<div class="snap-item"><span style="font-weight:500;">${MESES[d.getMonth()]} ${d.getFullYear()}</span><span style="color:var(--tx2);">${fmtES(s.total)} USD</span><button class="btn bsm" style="color:var(--err);" onclick="deleteSnapshot('${s.month}')">✕</button></div>`;}).join('');
+}
+function deleteSnapshot(month){snapshots=snapshots.filter(s=>s.month!==month);localStorage.setItem('patrimony_snaps',JSON.stringify(snapshots));renderSnapshots();}
+
 // ASSETS
-// ══════════════════════════════════════════════════════════════
 function renderAssets(){
   const el=document.getElementById('asset-list');
   if(!assets.length){el.innerHTML='<div class="empty">No assets yet.<br>Tap + Add to get started.</div>';return;}
   el.innerHTML=assets.map((a,i)=>{
-    const usd=toUSD(a.value,a.currency);
-    const cu=a.cost?toUSD(a.cost,a.currency):null;
-    const gain=cu!==null?usd-cu:null;
-    const gPct=cu?(usd-cu)/cu*100:null;
+    const usd=toUSD(a.value,a.currency),cu=a.cost?toUSD(a.cost,a.currency):null;
+    const gain=cu!==null?usd-cu:null,gPct=cu?(usd-cu)/cu*100:null;
     const hist=[...(a.history||[])].reverse().slice(0,5);
-    const histRows=hist.length>1?`<div class="hw">
-      <div class="hd">Recent history</div>
-      <div class="he" style="font-size:11px;color:var(--tx3);font-weight:500;padding-bottom:3px;"><span>Date</span><span>Value</span><span>Change</span></div>
-      ${hist.map((h,hi)=>{
-        const prev=hist[hi+1];
-        const d=prev?toUSD(h.value,a.currency)-toUSD(prev.value,a.currency):null;
-        const cls=d===null?'':d>=0?'pos':'neg';
-        return`<div class="he"><span>${h.date}</span><span>${fmt(h.value,a.currency)}</span><span class="${cls}">${d===null?'—':(d>=0?'+':'')+fmtUSD(d)}</span></div>`;
-      }).join('')}</div>`:'';
-    return`<div class="ac" id="ac-${i}">
-      <div class="arow">
-        <div class="aico">${ICONS[a.category]||'💼'}</div>
-        <div class="ainf">
-          <div class="anm">${a.name}</div>
-          <div class="amet">${catBadge(a.category)}${a.notes?`<span style="font-size:11px;color:var(--tx3);">${a.notes}</span>`:''}</div>
-        </div>
-        <div class="argt">
-          <div class="aval">${fmt(a.value,a.currency)}</div>
-          <div class="ausd">${fmtUSD(usd)}</div>
-          ${gain!==null?`<div class="ms ${gain>=0?'pos':'neg'}" style="font-size:11px;">${gain>=0?'+':''}${gPct.toFixed(1)}% vs cost</div>`:''}
-        </div>
-        <div class="abtn">
-          <button class="ibtn" onclick="toggleEdit(${i})">✏️</button>
-          <button class="ibtn idel" onclick="deleteAsset(${i})">✕</button>
-        </div>
+    const histRows=hist.length>1?`<div class="hw"><div class="hd">Recent history</div><div class="he" style="font-size:11px;color:var(--tx3);font-weight:500;"><span>Date</span><span>Value</span><span>Change</span></div>${hist.map((h,hi)=>{const prev=hist[hi+1];const d=prev?toUSD(h.value,a.currency)-toUSD(prev.value,a.currency):null;const cls=d===null?'':d>=0?'pos':'neg';return`<div class="he"><span>${h.date}</span><span>${fmt(h.value,a.currency)}</span><span class="${cls}">${d===null?'—':(d>=0?'+':'')+fmtUSD(d)}</span></div>`;}).join('')}</div>`:'';
+    return`<div class="ac" id="ac-${i}"><div class="arow">
+      <div class="aico">${ICONS[a.category]||'💼'}</div>
+      <div class="ainf"><div class="anm">${a.name}</div>
+        <div class="amet">${catBadge(a.category)}${a.broker?`<span style="font-size:11px;color:var(--tx2);background:var(--bg2);padding:1px 6px;border-radius:10px;">${a.broker}</span>`:''}</div>
       </div>
-      <div class="ep" id="ep-${i}">
-        <div class="ep-row">
-          <span class="ep-lbl">New value (${a.currency})</span>
-          <input id="ev-${i}" type="number" value="${a.value}" min="0" step="any" inputmode="decimal"
-            onkeydown="if(event.key==='Enter')saveEdit(${i})">
-          <button class="btn bsm bpri" onclick="saveEdit(${i})">Save</button>
-        </div>
-        ${histRows}
+      <div class="argt"><div class="aval">${fmt(a.value,a.currency)}</div><div class="ausd">${fmtUSD(usd)}</div>${gain!==null?`<div class="ms ${gain>=0?'pos':'neg'}" style="font-size:11px;">${gain>=0?'+':''}${gPct.toFixed(1)}%</div>`:''}</div>
+      <div class="abtn"><button class="ibtn" onclick="toggleEdit(${i})">✏️</button><button class="ibtn idel" onclick="deleteAsset(${i})">✕</button></div>
+    </div>
+    <div class="ep" id="ep-${i}">
+      <div class="ep-row">
+        <div class="fg"><label>New value (${a.currency})</label><input id="ev-${i}" type="number" value="${a.value}" min="0" step="any" inputmode="decimal" onkeydown="if(event.key==='Enter')saveEdit(${i})"></div>
+        <div class="fg"><label>Broker / Institution</label><input id="eb-${i}" type="text" value="${a.broker||''}" placeholder="e.g. Balanz"></div>
+        <div style="display:flex;gap:8px;"><button class="btn bpri" style="flex:1;" onclick="saveEdit(${i})">Save</button><button class="btn" onclick="toggleEdit(${i})">Cancel</button></div>
       </div>
-    </div>`;
+      ${histRows}
+    </div></div>`;
   }).join('');
 }
-function toggleEdit(i){
-  const ep=document.getElementById('ep-'+i);
-  const isOpen=ep.style.display==='block';
-  assets.forEach((_,j)=>{const e=document.getElementById('ep-'+j);if(e)e.style.display='none';});
-  if(!isOpen){ep.style.display='block';setTimeout(()=>document.getElementById('ev-'+i)?.focus(),50);}
-}
-async function saveEdit(i){
-  const input=document.getElementById('ev-'+i);
-  const nv=parseFloat(input.value);
-  if(isNaN(nv)||nv<0){input.style.borderColor='var(--err)';return;}
-  input.style.borderColor='';
-  assets[i].value=nv;
+function toggleEdit(i){const ep=document.getElementById('ep-'+i);const isOpen=ep.style.display==='block';assets.forEach((_,j)=>{const e=document.getElementById('ep-'+j);if(e)e.style.display='none';});if(!isOpen){ep.style.display='block';setTimeout(()=>document.getElementById('ev-'+i)?.focus(),50);}}
+function saveEdit(i){
+  const valInput=document.getElementById('ev-'+i);const nv=parseFloat(valInput.value);
+  if(isNaN(nv)||nv<0){valInput.style.borderColor='var(--err)';return;}
+  valInput.style.borderColor='';
+  assets[i].value=nv;assets[i].broker=document.getElementById('eb-'+i).value.trim();
   if(!assets[i].history)assets[i].history=[];
-  const today=todayStr();
-  const last=assets[i].history[assets[i].history.length-1];
-  if(last&&last.date===today)last.value=nv;
-  else assets[i].history.push({value:nv,date:today});
-  await saveAndSync();
-  renderAssets();
+  const today=todayStr();const last=assets[i].history[assets[i].history.length-1];
+  if(last&&last.date===today)last.value=nv;else assets[i].history.push({value:nv,date:today});
+  save();renderAssets();
 }
-async function deleteAsset(i){
-  if(!confirm(`Remove "${assets[i].name}"?`))return;
-  assets.splice(i,1);
-  await saveAndSync();
-  renderAssets();
-}
+function deleteAsset(i){if(!confirm(`Remove "${assets[i].name}"?`))return;assets.splice(i,1);save();renderAssets();}
 
-// ══════════════════════════════════════════════════════════════
-// ADD ASSET
-// ══════════════════════════════════════════════════════════════
-async function addAsset(){
+// ADD
+function addAsset(){
   const name=document.getElementById('f-name').value.trim();
+  const broker=document.getElementById('f-broker').value.trim();
   const cat=document.getElementById('f-cat').value;
-  const value=parseFloat(document.getElementById('f-value').value);
   const currency=document.getElementById('f-currency').value;
+  const value=parseFloat(document.getElementById('f-value').value);
   const cost=parseFloat(document.getElementById('f-cost').value)||null;
   const notes=document.getElementById('f-notes').value.trim();
   const err=document.getElementById('f-err');
   if(!name){err.textContent='Please enter a name.';err.style.display='block';return;}
   if(isNaN(value)||value<0){err.textContent='Please enter a valid value.';err.style.display='block';return;}
   err.style.display='none';
-  assets.push({name,category:cat,value,currency,cost,notes,addedAt:Date.now(),history:[{value,date:todayStr()}]});
-  await saveAndSync();
-  ['f-name','f-value','f-cost','f-notes'].forEach(id=>document.getElementById(id).value='');
-  showView('overview');
+  assets.push({name,broker,category:cat,value,currency,cost,notes,addedAt:Date.now(),history:[{value,date:todayStr()}]});
+  save();['f-name','f-broker','f-value','f-cost','f-notes'].forEach(id=>document.getElementById(id).value='');
+  showView('assets');
 }
 
-// ══════════════════════════════════════════════════════════════
 // FX
-// ══════════════════════════════════════════════════════════════
 function renderFX(){
   const curs=['EUR','GBP','ARS','BRL','BTC','ETH'];
   const lbls={EUR:'Euro',GBP:'British Pound',ARS:'Argentine Peso',BRL:'Brazilian Real',BTC:'Bitcoin',ETH:'Ethereum'};
-  document.getElementById('fx-fields').innerHTML=curs.map(c=>`
-    <div class="fg" style="margin-bottom:10px;"><label>1 ${c} (${lbls[c]}) = ? USD</label>
-      <input type="number" id="fx-${c}" value="${FX[c]}" min="0" step="any" inputmode="decimal"></div>`).join('');
+  document.getElementById('fx-fields').innerHTML=curs.map(c=>`<div class="fg" style="margin-bottom:10px;"><label>1 ${c} (${lbls[c]}) = ? USD</label><input type="number" id="fx-${c}" value="${FX[c]}" min="0" step="any" inputmode="decimal"></div>`).join('');
 }
 async function saveFX(){
-  ['EUR','GBP','ARS','BRL','BTC','ETH'].forEach(c=>{
-    const v=parseFloat(document.getElementById('fx-'+c).value);
-    if(!isNaN(v)&&v>0)FX[c]=v;
-  });
-  localStorage.setItem('patrimony_fx',JSON.stringify(FX));
-  await saveAndSync();
-  showView('overview');
+  ['EUR','GBP','ARS','BRL','BTC','ETH'].forEach(c=>{const v=parseFloat(document.getElementById('fx-'+c).value);if(!isNaN(v)&&v>0)FX[c]=v;});
+  localStorage.setItem('patrimony_fx',JSON.stringify(FX));save();showView('overview');
 }
 
-// ══════════════════════════════════════════════════════════════
-// GITHUB GIST SYNC
-// ══════════════════════════════════════════════════════════════
+// SYNC
 async function ghFetch(method,path,body){
-  const r=await fetch('https://api.github.com'+path,{
-    method,
-    headers:{'Authorization':'token '+syncPAT,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
-    body:body?JSON.stringify(body):undefined
-  });
-  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error('GitHub '+r.status+(t?' — '+t.slice(0,80):''));}
+  const r=await fetch('https://api.github.com'+path,{method,headers:{'Authorization':'token '+sPAT,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error('GitHub '+r.status+(t?': '+t.slice(0,120):''));}
   return r.json();
 }
-
 async function connectSync(){
-  const pat=document.getElementById('s-pat').value.trim();
-  if(!pat){setSyncMsg('Enter your Personal Access Token first.','warn');return;}
-  syncPAT=pat;
-  setSyncMsg('Connecting to GitHub…','info');
+  const pat=document.getElementById('spat').value.trim();if(!pat){setSyncMsg('Enter your token first.','warn');return;}
+  sPAT=pat;setSyncMsg('Connecting…','info');
   try{
     let gistId=localStorage.getItem('patrimony_gist_id');
-    if(!gistId){
-      const all=await ghFetch('GET','/gists');
-      const found=Array.isArray(all)?all.find(g=>GIST_FILE in(g.files||{})):null;
-      if(found){
-        gistId=found.id;
-        setSyncMsg('Found existing Gist — pulling data…','info');
-      }else{
-        const pkg={assets,fx:FX,ts:Date.now(),ver:'2'};
-        const created=await ghFetch('POST','/gists',{description:'Patrimony Manager — sync data',public:false,files:{[GIST_FILE]:{content:JSON.stringify(pkg)}}});
-        gistId=created.id;
-        setSyncMsg('Created new Gist!','info');
-      }
-    }
-    syncGistId=gistId;
-    localStorage.setItem('patrimony_pat',pat);
-    localStorage.setItem('patrimony_gist_id',gistId);
-    await doPull();
-    await doPush();
-    setSyncMsg('✓ Connected and synced!','ok');
-    renderSyncUI();
-    refreshCurrentView();
-  }catch(e){
-    setSyncMsg('Error: '+e.message,'err');
-  }
+    if(!gistId){const all=await ghFetch('GET','/gists');const found=Array.isArray(all)?all.find(g=>GIST_FILE in(g.files||{})):null;if(found){gistId=found.id;}else{const c=await ghFetch('POST','/gists',{description:'Patrimony Manager sync',public:false,files:{[GIST_FILE]:{content:JSON.stringify({assets,fx:FX,ts:Date.now(),ver:'3'})}}});gistId=c.id;}}
+    sGistId=gistId;localStorage.setItem('patrimony_pat',pat);localStorage.setItem('patrimony_gist_id',gistId);
+    await doPull();await doPush();setSyncMsg('Connected and synced!','ok');renderSyncUI();renderOverview();
+  }catch(e){setSyncMsg('Error: '+e.message,'err');}
 }
-
 async function doPull(){
-  const gist=await ghFetch('GET','/gists/'+syncGistId);
-  const remote=JSON.parse(gist.files[GIST_FILE].content);
+  const gist=await ghFetch('GET','/gists/'+sGistId);const remote=JSON.parse(gist.files[GIST_FILE].content);
   const localTs=parseInt(localStorage.getItem('patrimony_ts')||'0');
-  const remoteTs=remote.ts||0;
-  if(remoteTs>localTs){
-    assets=(remote.assets||[]).map(migrateAsset);
-    if(remote.fx){FX=remote.fx;localStorage.setItem('patrimony_fx',JSON.stringify(FX));}
-    localStorage.setItem('patrimony_v3',JSON.stringify(assets));
-    localStorage.setItem('patrimony_ts',String(remoteTs));
-    return true;
-  }
+  if((remote.ts||0)>localTs){assets=(remote.assets||[]).map(migrateAsset);if(remote.fx){FX=remote.fx;localStorage.setItem('patrimony_fx',JSON.stringify(FX));}localStorage.setItem('patrimony_v3',JSON.stringify(assets));localStorage.setItem('patrimony_ts',String(remote.ts));return true;}
   return false;
 }
-
-async function doPush(){
-  const ts=Date.now();
-  await ghFetch('PATCH','/gists/'+syncGistId,{files:{[GIST_FILE]:{content:JSON.stringify({assets,fx:FX,ts,ver:'2'})}}});
-  localStorage.setItem('patrimony_ts',String(ts));
-  localStorage.setItem('patrimony_last_sync',new Date().toISOString());
-}
-
+async function doPush(){const ts=Date.now();await ghFetch('PATCH','/gists/'+sGistId,{files:{[GIST_FILE]:{content:JSON.stringify({assets,fx:FX,ts,ver:'3'})}}});localStorage.setItem('patrimony_ts',String(ts));localStorage.setItem('patrimony_last_sync',new Date().toISOString());}
 async function syncNow(){
-  if(!syncPAT||!syncGistId){setSyncMsg('Set up sync in Settings first.','warn');return;}
-  if(isSyncing)return;
-  isSyncing=true;
-  const btn=document.getElementById('hdr-sync');
-  btn.classList.add('syncing');
+  if(!sPAT||!sGistId||sBusy)return;sBusy=true;
+  document.getElementById('hdr-sync').classList.add('syncing');
   setSyncIndicator('syncing');
-  try{
-    const pulled=await doPull();
-    await doPush();
-    const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    setSyncMsg(`✓ Synced at ${t}${pulled?' — pulled remote updates':''}`, 'ok');
-    setSyncIndicator('ok');
-    if(pulled)refreshCurrentView();
-    renderSyncUI();
-  }catch(e){
-    setSyncMsg('Sync failed: '+e.message,'err');
-    setSyncIndicator('err');
-  }finally{
-    isSyncing=false;
-    btn.classList.remove('syncing');
-  }
+  try{const pulled=await doPull();await doPush();setSyncIndicator('ok');if(pulled){if(currentView==='overview')renderOverview();if(currentView==='assets')renderAssets();if(currentView==='report')renderReportTab();}renderSyncUI();}
+  catch(e){setSyncIndicator('err');setSyncMsg('Sync failed: '+e.message,'err');}
+  finally{sBusy=false;document.getElementById('hdr-sync').classList.remove('syncing');}
 }
-
-async function saveAndSync(){
-  localSave();
-  if(syncPAT&&syncGistId&&navigator.onLine){
-    try{await doPush();}catch(e){/* silent — will sync next time */}
-  }
-}
-
-function disconnectSync(){
-  if(!confirm('Disconnect sync? Your local data will stay intact.'))return;
-  syncPAT='';syncGistId='';
-  localStorage.removeItem('patrimony_pat');
-  localStorage.removeItem('patrimony_gist_id');
-  localStorage.removeItem('patrimony_last_sync');
-  renderSyncUI();
-  setSyncIndicator('off');
-}
-
+function disconnectSync(){if(!confirm('Disconnect sync?'))return;sPAT='';sGistId='';['patrimony_pat','patrimony_gist_id','patrimony_last_sync'].forEach(k=>localStorage.removeItem(k));renderSyncUI();}
 function renderSyncUI(){
-  const isConnected=!!(syncPAT&&syncGistId);
-  document.getElementById('sync-setup').style.display=isConnected?'none':'block';
-  document.getElementById('sync-connected').style.display=isConnected?'block':'none';
-  document.getElementById('sync-disconnect-btn').style.display=isConnected?'block':'none';
-  const lastSync=localStorage.getItem('patrimony_last_sync');
-  document.getElementById('sync-sub-lbl').textContent=isConnected
-    ?`Connected${lastSync?' · Last sync: '+new Date(lastSync).toLocaleString():''}`
-    :'Not connected';
-  setSyncIndicator(isConnected?'ok':'off');
+  const on=!!(sPAT&&sGistId);
+  document.getElementById('ssetup').style.display=on?'none':'block';
+  document.getElementById('sconn').style.display=on?'block':'none';
+  document.getElementById('sdisc').style.display=on?'block':'none';
+  const last=localStorage.getItem('patrimony_last_sync');
+  document.getElementById('ssub').textContent=on?'Connected'+(last?' · '+new Date(last).toLocaleTimeString():''):'Not connected';
+  setSyncIndicator(on?'ok':'off');
 }
+function setSyncIndicator(s){document.getElementById('sync-dot').className='sdot so'+s.slice(0,2)+(s==='syncing'?'k':'');}
+function setSyncMsg(msg,type){const el=document.getElementById('smsg');if(!el)return;const c={ok:'var(--ok)',err:'var(--err)',warn:'#c07a00',info:'var(--tx2)'};el.textContent=msg;el.style.color=c[type]||'var(--tx2)';}
 
-function setSyncMsg(msg,type){
-  const el=document.getElementById('sync-msg');if(!el)return;
-  const cols={ok:'var(--ok)',err:'var(--err)',warn:'#c07a00',info:'var(--tx2)'};
-  el.textContent=msg;el.style.color=cols[type]||'var(--tx2)';
-}
+function exportData(){const blob=new Blob([JSON.stringify({assets,fx:FX,snapshots,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='patrimony-backup-'+todayStr()+'.json';a.click();}
+function clearAll(){if(!confirm('Remove ALL data?'))return;assets=[];snapshots=[];localStorage.setItem('patrimony_snaps','[]');save();showView('overview');}
 
-function setSyncIndicator(state){
-  const dot=document.getElementById('sync-indicator');if(!dot)return;
-  dot.className='sync-dot sync-'+state;
-}
-
-// ══════════════════════════════════════════════════════════════
-// EXPORT & CLEAR
-// ══════════════════════════════════════════════════════════════
-function exportData(){
-  const blob=new Blob([JSON.stringify({assets,fx:FX,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='patrimony-backup-'+todayStr()+'.json';
-  a.click();
-}
-function clearAll(){
-  if(!confirm('Remove ALL assets and history? This cannot be undone.'))return;
-  assets=[];localSave();
-  showView('overview');
-}
-
-// ══════════════════════════════════════════════════════════════
-// INIT
-// ══════════════════════════════════════════════════════════════
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-
-renderSyncUI();
-renderOverview();
-
-// Auto-sync on load if connected
-if(syncPAT&&syncGistId&&navigator.onLine){
-  syncNow().catch(()=>{});
-}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderSyncUI();renderOverview();
+if(sPAT&&sGistId)syncNow().catch(()=>{});
 </script>
 </body>
 </html>
