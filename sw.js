@@ -1,4 +1,4 @@
-const CACHE = 'patrimony-v2';
+const CACHE = 'patrimony-v3';
 const PRECACHE = ['./index.html', './manifest.json',
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js'];
 
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (e.request.url.includes('api.github.com')) return; // never cache API calls
+  if (e.request.url.includes('api.github.com')) return;
   e.respondWith(
     caches.match(e.request).then(r => {
       if (r) return r;
